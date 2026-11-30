@@ -325,6 +325,8 @@ The project should follow these rules:
 
 **Architecture impact:** No infrastructure change required.
 
-**DET-019:** NOT STARTED
+**DET-019:** COMPLETED within documented scope; alert cardinality tuning open.
+
+**Current phase:** Stage C — Detection Depth; DET-001–021 completed. WinRM response/cleanup scope review is next. No DET-022 assigned.
 
 This resource plan is an operational constraint document. It does not authorize VM resizing, host upgrades, storage changes, or network changes.
