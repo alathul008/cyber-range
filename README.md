@@ -140,7 +140,7 @@ DET-019 validated Windows Security 4672 → 4688 correlation by subjectLogonId u
 
 ### Current investigation
 
-The November 27 WinRM correlation gap remains unresolved. See [project state](docs/PROJECT-STATE.md) and [investigation evidence](docs/AD-LATERAL-MOVEMENT-WINRM-INVESTIGATION.md). No DET-022 is assigned; Stage D network visibility has not started.
+Stage C — Detection Depth remains active. November 30 controlled WinRM positive/negative replay passed; Wazuh queue remediation validated under observed workload. Review response/cleanup scope, alert cardinality and cross-rule correlation before progression. No DET-022 assigned; Stage D not started. See [project state](docs/PROJECT-STATE.md) and [investigation evidence](docs/AD-LATERAL-MOVEMENT-WINRM-INVESTIGATION.md). No DET-022 is assigned; Stage D network visibility has not started.
 
 ---
 
@@ -213,7 +213,10 @@ cyber-range/
 │   └── ...
 └── docs/
     ├── DETECTION-ROADMAP.md
-    └── PROJECT-STATE.md
+    ├── PROJECT-STATE.md
+    ├── NEW-CHAT-HANDOFF-PROMPT.md
+    ├── AD-LATERAL-MOVEMENT-WINRM-INVESTIGATION.md
+    └── WAZUH-AGENT-QUEUE-SATURATION-RCA.md
 ```
 
 The architecture documents contain the system-level design. Detection directories contain the evidence and engineering artifacts for individual scenarios. `PROJECT-STATE.md` is the cross-chat project handoff.
@@ -241,6 +244,9 @@ Start here:
 
 - [Detection Roadmap](docs/DETECTION-ROADMAP.md)
 - [Project State](docs/PROJECT-STATE.md)
+- [WinRM Investigation](docs/AD-LATERAL-MOVEMENT-WINRM-INVESTIGATION.md)
+- [Wazuh Queue Saturation RCA](docs/WAZUH-AGENT-QUEUE-SATURATION-RCA.md)
+- [New-chat Handoff](docs/NEW-CHAT-HANDOFF-PROMPT.md)
 
 Individual DET artifacts live under `detections/`.
 
