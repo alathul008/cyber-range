@@ -313,7 +313,7 @@ DET-019 validated privileged-logon → process-creation correlation using subjec
 DET-020 validated PowerShell process → network correlation using ProcessGuid.
 DET-021 validated the PowerShell download telemetry boundary: Event 1 → Event 3 was observed, while Event 11 for the exact downloaded file/ProcessGuid was not observed.
 
-The next task is to select the next major capability from the established roadmap and target architecture. No new DET number should be invented without a defined objective and evidence plan.
+Stage C — Detection Depth remains active. November 30 controlled WinRM positive/negative replay passed; Wazuh queue remediation validated under observed workload. Review response/cleanup scope, alert cardinality and cross-rule correlation before progression. No DET-022 assigned; Stage D not started.
 
 ## 18. Documentation Architecture
 
@@ -321,7 +321,7 @@ The next task is to select the next major capability from the established roadma
 System-level architecture: master architecture, topology, network design, asset inventory, security boundaries, telemetry architecture, operational profiles, resource planning, target architecture, and architecture decisions.
 
 ### detections/
-Detection-engineering artifacts. DET-001 through DET-018 are currently documented here.
+Detection-engineering artifacts. DET-001 through DET-021 are documented in the repository history; see project state for evidence boundaries.
 
 ### docs/
 Project continuity and sequencing:
