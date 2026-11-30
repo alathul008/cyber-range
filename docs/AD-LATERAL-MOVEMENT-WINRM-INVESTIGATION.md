@@ -153,9 +153,9 @@ Two narrower searches returned no results:
 
 These results establish only that the selected Wazuh view returned no hits for those exact filters. They do not yet prove Alice had no Event 4672 because username/field representation and time/index scope have not been independently ruled out. Root cause remains unconfirmed. Next, search WIN-01 events by both 4624 target account and 4672/4688 subject account fields without restricting the rule ID.
 
-## 2026-11-27 — Fresh WinRM validation (current checkpoint)
+## 2026-11-27 — Fresh WinRM validation (historical checkpoint)
 
-This checkpoint supersedes the October investigation as the active work item. Historical observations above are retained as documentation, not as currently searchable telemetry. Stage C remains open; no DET-022 is assigned.
+This checkpoint superseded the October investigation and is now historical. Historical observations above are retained as documentation, not as currently searchable telemetry. Stage C remains open; no DET-022 is assigned.
 
 ### Baseline and cleanup
 - KALI-01 replaced ARCH-01 on the established ATTACK segment (VMnet4), using 10.10.30.100. Evil-WinRM v4.1 installed and verified.
