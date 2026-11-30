@@ -183,7 +183,7 @@ Validated examples include native detection for:
 
 Custom rules are used where additional contextual value was demonstrated.
 
-The project currently documents DET-001 through DET-018 as completed.
+The project documents DET-001 through DET-021 as completed within their stated evidence boundaries.
 
 The detection sequence includes custom rules, native Wazuh coverage, investigation pivots, and correlation exercises.
 
@@ -251,7 +251,7 @@ The established workflow is:
 
 The project does not pre-claim an ATT&CK technique for a scenario when the actual observed behavior has not yet been established.
 
-This is particularly important for DET-019, whose ATT&CK mapping remains intentionally undetermined until its test is executed.
+This applies to DET-019 and subsequent scenarios; vendor metadata and benign test activity do not prove malicious intent.
 
 ## 11. Telemetry and Network Boundaries
 
@@ -363,18 +363,10 @@ These remain target capabilities and are not represented as deployed.
 
 **Phase:** Phase 2 — AD + Endpoint Telemetry + Detection Engineering
 
-**Completed:** DET-001 → DET-018
+**Completed:** DET-001 → DET-021
 
-**Current:** DET-019 — Privileged Logon → Process Creation Correlation
+Stage C — Detection Depth remains active. November 30 controlled WinRM positive/negative replay passed; Wazuh queue remediation validated under observed workload. Review response/cleanup scope, alert cardinality and cross-rule correlation before progression. No DET-022 assigned; Stage D not started.
 
-**DET-019 status:** NOT STARTED
-
-No DET-019 telemetry has been generated specifically for the scenario.
-
-No DET-019 ATT&CK mapping has been claimed.
-
-No DET-019 persistent detection or correlation rule has been deployed.
-
-No DET-019 pre-attack snapshot has been created.
+DET-019 rule 100107 and DET-020 rule 100108 are validated within their documented scope. WIN-01 buffer is configured at 20000 events and 500 EPS; see [queue RCA](../docs/WAZUH-AGENT-QUEUE-SATURATION-RCA.md) for validation boundaries.
 
 No infrastructure change is implied by this document.
