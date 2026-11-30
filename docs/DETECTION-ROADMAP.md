@@ -173,5 +173,9 @@ Rationale: AD/lateral movement is directly aligned with the existing enterprise 
 
 This roadmap records only details supported by available project evidence. Missing historical details are not replaced with generic scenarios.
 
-## November 27 checkpoint
+## Historical November 27 checkpoint (superseded)
 Stage C remains active. Fresh WinRM Administrator/Alice evidence is recorded in [WinRM investigation](AD-LATERAL-MOVEMENT-WINRM-INVESTIGATION.md). Rule 100107 non-match remains unresolved; next check exact Windows record IDs 56253, 56254, 56274, 56275 in Wazuh. No DET-022 assigned; no Stage D changes.
+
+## 2026-11-30 — Queue investigation and authoritative resume gate
+
+See [Wazuh queue saturation RCA](WAZUH-AGENT-QUEUE-SATURATION-RCA.md). Configuration written 12:40:28 IST; agent restarted 12:41:10. Historical Sysmon burst 7490 events/minute, peak 1114 EPS, dominant Image Sysmon64.exe (5347); XML match predominantly ID 12. Buffer drained from 402 to zero and stayed empty in observed samples; no later queue warnings through inspected 13:52 view. Immediate remediation validated under observed workload only. Exact trigger, specific historical loss and equivalent peak-load resilience remain unverified. Administrator positive and Alice negative controls passed for the November 30 sessions. Next single task: review WinRM response/cleanup scope and acceptance criteria; cross-rule correlation and alert cardinality remain open. No DET-022, Stage D, or rule/firewall change without approval.
