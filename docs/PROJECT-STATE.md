@@ -4,9 +4,9 @@
 **Phase 2 — AD + Endpoint Telemetry + Detection Engineering**
 
 ## Current Objective
-Stage C — Detection Depth: controlled WinRM privileged correlation replay passed on November 30 after approved WIN-01 buffer tuning. Review remaining response/cleanup and scenario scope before progression. No DET-022 assigned.
+Stage C — Detection Depth remains active. November 30 controlled WinRM positive/negative replay passed; Wazuh queue remediation validated under observed workload. Review response/cleanup scope, alert cardinality and cross-rule correlation before progression. No DET-022 assigned; Stage D not started.
 
-## Current DET
+## Latest Completed DET
 **DET-021 — PowerShell Download Chain Telemetry Boundary**
 
 **Status: COMPLETED / TELEMETRY BOUNDARY DOCUMENTED**
@@ -166,7 +166,7 @@ DET-020 validated PowerShell Event 1 → Event 3 correlation through ProcessGuid
 - DET-020 has not undergone long-term replay/coverage measurement or further contextual tuning.
 - No malicious ATT&CK claim is made from the benign DET-020 validation.
 
-## Last Verified GitHub Commit
+## Historical DET-021 Baseline Commit
 **`0c173247689c55a6fad20050a490e99093f511e3` — `docs: update project state through DET-021`**
 
 Recent architecture documentation commits:
