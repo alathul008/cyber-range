@@ -75,7 +75,7 @@ The enterprise zone contains the Active Directory domain controller and domain-j
 Purpose: controlled adversary simulation and operator activity.
 
 Current asset:
-- ARCH-01 — 10.10.30.100
+- KALI-01 — 10.10.30.100
 
 The attack zone is intentionally separated from enterprise and security infrastructure.
 
@@ -155,7 +155,7 @@ The following controlled behaviors have been validated:
 
 ### ATTACK → ENTERPRISE
 
-ARCH-01 traffic toward the enterprise zone was blocked by FW-01 policy.
+Historical ARCH-01 traffic toward the enterprise zone was blocked by FW-01 policy. KALI-01 now occupies the same address; the scoped temporary WinRM exception remains pending cleanup review.
 
 ### ENTERPRISE → ATTACK
 
@@ -206,7 +206,7 @@ Before modifying VMware networking, FW-01 interfaces, firewall policy, host netw
 6. Validate both the intended path and relevant blocked paths.
 7. Record the result in the architecture or scenario documentation.
 
-No boundary modification is required for DET-019 at this stage.
+No boundary modification is authorized by this documentation update.
 
 ## 11. Current Boundary Summary
 
@@ -223,7 +223,7 @@ No boundary modification is required for DET-019 at this stage.
   MGMT          ENTERPRISE   ATTACK   SECURITY
 10.10.10/24    10.10.20/24 10.10.30/24 10.10.40/24
                    |             |          |
-              DC-01/WIN-01   ARCH-01    WAZUH-01
+              DC-01/WIN-01   KALI-01    WAZUH-01
                    |
              explicit Wazuh
                 exceptions
