@@ -4,7 +4,7 @@
 **Phase 2 — AD + Endpoint Telemetry + Detection Engineering**
 
 ## Current Objective
-Stage C — Detection Depth remains active. November 30 controlled WinRM positive/negative replay passed; Wazuh queue remediation validated under observed workload. Review response/cleanup scope, alert cardinality and cross-rule correlation before progression. No DET-022 assigned; Stage D not started.
+Stage C — Detection Depth remains active. November 30 controlled WinRM positive/negative replay passed; Wazuh queue remediation validated under observed workload. Service-level WinRM containment and authenticated recovery validated on November 30; post-recovery detection observed. Next gate: assess cross-rule correlation feasibility and alert cardinality using existing evidence; no new rule or replay without scope approval. Temporary firewall exception cleanup remains pending; no DET-022 or Stage D. No DET-022 assigned; Stage D not started.
 
 ## Latest Completed DET
 **DET-021 — PowerShell Download Chain Telemetry Boundary**
@@ -187,7 +187,7 @@ Controlled rule 100107 replay passed. Immediate queue remediation validated unde
 Known engineering gaps remain non-blocking: DET-019 alert-cardinality tuning and DET-020 long-term replay/coverage measurement.
 
 ## Next Task
-Review remaining WinRM scenario scope, response/cleanup plan and acceptance criteria using the November 30 investigation checkpoint. No new replay, configuration change, or DET number without appropriate approval.
+Service-level WinRM containment and authenticated recovery validated on November 30; post-recovery detection observed. Next gate: assess cross-rule correlation feasibility and alert cardinality using existing evidence; no new rule or replay without scope approval. Temporary firewall exception cleanup remains pending; no DET-022 or Stage D.
 
 ## Historical AD/Lateral-Movement WinRM Evidence — 2026-10-09
 - Evidence record: `docs/AD-LATERAL-MOVEMENT-WINRM-INVESTIGATION.md`.
@@ -329,6 +329,11 @@ agent.name:"WIN-01" AND data.win.system.eventRecordID:("56253" OR "56254" OR "56
 - Detailed evidence: [WinRM investigation](AD-LATERAL-MOVEMENT-WINRM-INVESTIGATION.md), commit 6dcd3accdfb6f6420ec0666f1c8308355d5101f6.
 - Next gate: review remaining response/cleanup scope, alert cardinality and cross-rule network correlation before deciding next scenario; no DET-022 or Stage D yet. No firewall or rule edits today.
 
-## 2026-11-30 — Queue investigation and authoritative resume gate
+## 2026-11-30 — Queue investigation (historical checkpoint)
 
-See [Wazuh queue saturation RCA](WAZUH-AGENT-QUEUE-SATURATION-RCA.md). Configuration written 12:40:28 IST; agent restarted 12:41:10. Historical Sysmon burst 7490 events/minute, peak 1114 EPS, dominant Image Sysmon64.exe (5347); XML match predominantly ID 12. Buffer drained from 402 to zero and stayed empty in observed samples; no later queue warnings through inspected 13:52 view. Immediate remediation validated under observed workload only. Exact trigger, specific historical loss and equivalent peak-load resilience remain unverified. Administrator positive and Alice negative controls passed for the November 30 sessions. Next single task: review WinRM response/cleanup scope and acceptance criteria; cross-rule correlation and alert cardinality remain open. No DET-022, Stage D, or rule/firewall change without approval.
+See [Wazuh queue saturation RCA](WAZUH-AGENT-QUEUE-SATURATION-RCA.md). Configuration written 12:40:28 IST; agent restarted 12:41:10. Historical Sysmon burst 7490 events/minute, peak 1114 EPS, dominant Image Sysmon64.exe (5347); XML match predominantly ID 12. Buffer drained from 402 to zero and stayed empty in observed samples; no later queue warnings through inspected 13:52 view. Immediate remediation validated under observed workload only. Exact trigger, specific historical loss and equivalent peak-load resilience remain unverified. Administrator positive and Alice negative controls passed for the November 30 sessions. Historical next task (completed subsequently): review WinRM response/cleanup scope and acceptance criteria; cross-rule correlation and alert cardinality remain open. No DET-022, Stage D, or rule/firewall change without approval.
+
+## 2026-11-30 — Latest resume point: containment and recovery
+
+Service-level WinRM containment and authenticated recovery validated on November 30; post-recovery detection observed. Next gate: assess cross-rule correlation feasibility and alert cardinality using existing evidence; no new rule or replay without scope approval. Temporary firewall exception cleanup remains pending; no DET-022 or Stage D.
+See [WinRM investigation](AD-LATERAL-MOVEMENT-WINRM-INVESTIGATION.md) for observed timeline and limitations. Do not repeat completed containment/recovery tests without new evidence.
