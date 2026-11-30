@@ -75,7 +75,7 @@ Host virtual adapters use .254 on lab host-only segments. FW-01 is pfSense:
 - Native rule 92110 is a level-4 WinRM activity rule for Sysmon Event 3 destination port 5985 and carries ATT&CK T1021.006 metadata. It identifies WinRM network activity; it does not establish malicious intent.
 - Native Windows Security event mappings already observed include 4624 successful logon, 4625 failed logon, 4672 special privileges, 4688 process creation, 4698 scheduled task creation, 4720 account creation, 4728 Domain Admins membership change, 4732 local Administrators membership change, 4740 account lockout, System 7045 service install, Sysmon 1 process creation, Sysmon 3 network connection, and Sysmon 11 file creation.
 
-## Current AD / WinRM investigation — latest known state
+## Historical AD / WinRM investigation (superseded; see final resume gate)
 Relevant existing GitHub evidence:
 - `docs/AD-LATERAL-MOVEMENT-WINRM-INVESTIGATION.md`
 - `docs/PROJECT-STATE.md`
