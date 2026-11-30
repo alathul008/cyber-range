@@ -37,7 +37,7 @@ A VM being powered off does not mean its architectural role has been abandoned.
 3. Keep WAZUH-01 powered on when telemetry, detection, investigation, or SOC functions are required.
 4. Keep DC-01 powered on when Active Directory, DNS, authentication, or domain-controller telemetry is required.
 5. Keep WIN-01 powered on when endpoint telemetry or workstation scenarios are required.
-6. Keep ARCH-01 powered on for controlled adversary/operator activity.
+6. Keep KALI-01 powered on for controlled adversary/operator activity.
 7. Do not power on future systems merely because they appear in the target architecture.
 8. Avoid simultaneous operation of unnecessary resource-intensive workloads on the 16-GB host.
 
@@ -53,7 +53,7 @@ A VM being powered off does not mean its architectural role has been abandoned.
 | WAZUH-01 | YES |
 | DC-01 | YES when DC telemetry is being monitored/generated |
 | WIN-01 | YES when endpoint telemetry is being monitored/generated |
-| ARCH-01 | NO unless generating controlled activity |
+| KALI-01 | NO unless generating controlled activity |
 
 ### Primary workflow
 
@@ -88,14 +88,14 @@ A VM being powered off does not mean its architectural role has been abandoned.
 | Asset | Required |
 |---|---|
 | FW-01 | YES |
-| ARCH-01 | YES |
+| KALI-01 | YES |
 | DC-01 | YES when it is the target |
 | WIN-01 | YES when it is the target |
 | WAZUH-01 | Recommended when telemetry must be observed |
 
 ### Primary workflow
 
-    ARCH-01
+    KALI-01
        |
     Controlled activity
        |
@@ -120,7 +120,7 @@ Attack activity remains inside the authorized lab. Intentionally vulnerable or a
 | Asset | Required |
 |---|---|
 | FW-01 | YES |
-| ARCH-01 | As test source |
+| KALI-01 | As test source |
 | DC-01 | As enterprise test target/source |
 | WIN-01 | As enterprise test target/source |
 | WAZUH-01 | When validating security-zone services |
@@ -156,7 +156,7 @@ A successful single-path test is not treated as exhaustive firewall assurance.
 | DC-01 | YES when evidence originates there |
 | WIN-01 | YES when evidence originates there |
 | FW-01 | YES when network-boundary evidence is relevant |
-| ARCH-01 | Only when adversary-side evidence is relevant |
+| KALI-01 | Only when adversary-side evidence is relevant |
 
 ### Primary workflow
 
@@ -185,7 +185,7 @@ The current architecture provides endpoint and Wazuh evidence. It does not claim
 | Asset | Required |
 |---|---|
 | FW-01 | YES |
-| ARCH-01 | YES |
+| KALI-01 | YES |
 | DC-01 | YES |
 | WIN-01 | As required by scenario |
 | WAZUH-01 | YES |
@@ -226,7 +226,7 @@ Usually:
 - target telemetry source
 - WAZUH-01
 
-ARCH-01 is required only when the detection scenario uses it as the activity source.
+KALI-01 is required only when the detection scenario uses it as the activity source.
 
 ### Workflow
 
@@ -244,30 +244,11 @@ ARCH-01 is required only when the detection scenario uses it as the activity sou
 
 This preserves the project's distinction between telemetry, detection, and correlation.
 
-## 9. Current DET-019 Profile
+## 9. Current WinRM Scenario Profile
 
-DET-019 is currently:
+Stage C — Detection Depth remains active. November 30 controlled WinRM positive/negative replay passed; Wazuh queue remediation validated under observed workload. Review response/cleanup scope, alert cardinality and cross-rule correlation before progression. No DET-022 assigned; Stage D not started.
 
-**Privileged Logon → Process Creation Correlation**
-
-Status:
-
-- NOT STARTED
-- No pre-attack snapshot
-- No DET-019 attack/test
-- No DET-019 telemetry generated specifically for the scenario
-- No ATT&CK technique pre-claimed
-
-When DET-019 is eventually executed, its profile should include:
-
-| Asset | Role |
-|---|---|
-| DC-01 | Privileged-logon and process telemetry source |
-| WAZUH-01 | Ingestion, detection, search, investigation |
-| ARCH-01 | Only if the actual approved test requires an operator-side source |
-| WIN-01 | Not required unless the scenario is expanded to the endpoint |
-
-No infrastructure change is currently required for DET-019.
+Use FW-01, WAZUH-01, WIN-01, and KALI-01 when controlled activity is required; DC-01 when domain authentication is needed. Activate only dependencies required by the approved task. No new replay or configuration change is authorized here.
 
 ## 10. Resource Strategy for 16 GB
 
@@ -285,7 +266,7 @@ A practical operating pattern is:
 ### Attack exercise
 
     FW-01
-    ARCH-01
+    KALI-01
     Required target
     WAZUH-01 if telemetry must be observed live
 
@@ -363,20 +344,10 @@ The matrix describes the role of each profile, not a claim that every capability
 
 **Current phase:** Phase 2 — AD + Endpoint Telemetry + Detection Engineering
 
-**Completed:** DET-001 → DET-018
+**Completed:** DET-001 → DET-021
 
-**Current:** DET-019 — NOT STARTED
+Stage C — Detection Depth remains active. November 30 controlled WinRM positive/negative replay passed; Wazuh queue remediation validated under observed workload. Review response/cleanup scope, alert cardinality and cross-rule correlation before progression. No DET-022 assigned; Stage D not started.
 
-**Architecture documentation completed so far:**
-
-- architecture/ARCHITECTURE.md
-- architecture/topology.md
-- architecture/network.md
-- architecture/asset-inventory.md
-- architecture/security-boundaries.md
-- architecture/telemetry-architecture.md
-- architecture/operational-profiles.md
-
-**Next architecture tasks:** resource plan, target architecture, and ADR collection.
+Resource plan, target architecture and ADR collection are established. ARCH-01 was retired in favor of KALI-01.
 
 No infrastructure change is implied by this document.
