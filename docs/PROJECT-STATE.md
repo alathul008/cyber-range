@@ -4,7 +4,7 @@
 **Phase 2 — AD + Endpoint Telemetry + Detection Engineering**
 
 ## Current Objective
-Stage C — Detection Depth: investigate the fresh November 27 WinRM telemetry and rule 100107 correlation gap. No DET-022 has been assigned. User paused after raw Windows evidence; resume at the exact next query below.
+Stage C — Detection Depth: controlled WinRM privileged correlation replay passed on November 30 after approved WIN-01 buffer tuning. Review remaining response/cleanup and scenario scope before progression. No DET-022 assigned.
 
 ## Current DET
 **DET-021 — PowerShell Download Chain Telemetry Boundary**
@@ -182,12 +182,12 @@ Recent architecture documentation commits:
 - `5a680871e3925bcb11ca73b3405f43499fb86922` — `architecture: add ADR-004`
 
 ## Current Blockers
-Rule 100107 root cause remains unresolved. Raw Windows 4624/4672 records for the Administrator process session exist but were not found in the supplied Wazuh alert searches. Snapshot status and physical disk reclamation are unverified.
+Controlled rule 100107 replay passed. Historical missing record causality, sustained queue stability, snapshot status and physical disk reclamation remain unverified.
 
 Known engineering gaps remain non-blocking: DET-019 alert-cardinality tuning and DET-020 long-term replay/coverage measurement.
 
 ## Next Task
-Resume the November 27 checkpoint in `docs/AD-LATERAL-MOVEMENT-WINRM-INVESTIGATION.md`: query Wazuh for exact Windows record IDs 56253, 56254, 56274, 56275 on WIN-01. Do not revisit the purged October indices or replay the test yet. No DET number until scope and validation plan are explicitly approved.
+Review remaining WinRM scenario scope, response/cleanup plan and acceptance criteria using the November 30 investigation checkpoint. No new replay, configuration change, or DET number without appropriate approval.
 
 ## Historical AD/Lateral-Movement WinRM Evidence — 2026-10-09
 - Evidence record: `docs/AD-LATERAL-MOVEMENT-WINRM-INVESTIGATION.md`.
@@ -304,7 +304,7 @@ The complete new-chat prompt is maintained at [docs/NEW-CHAT-HANDOFF-PROMPT.md](
 - This does not yet prove absence of Alice's 4672; root cause remains **unconfirmed** until account-field representation and the related event timeline are checked.
 - Next single task: search WIN-01 events using both 4624 `targetUserName` and 4672/4688 `subjectUserName` account fields without restricting the rule ID.
 
-## Latest checkpoint — 2026-11-27 (AUTHORITATIVE RESUME POINT)
+## Historical checkpoint — 2026-11-27 (superseded by November 30)
 
 - Phase: Stage C — Detection Depth. DET-001 through DET-021 remain completed; no DET-022 assigned. Stage D not started.
 - User paused after fresh WinRM evidence collection and raw Windows Security validation.
@@ -320,3 +320,11 @@ agent.name:"WIN-01" AND data.win.system.eventRecordID:("56253" OR "56254" OR "56
 ```
 - Then evaluate original Windows timestamps vs Wazuh alert timestamps, manager archives and active rule as needed, one task at a time. No new rules or changes before approval. Preserve October written evidence but do not request old screenshots or search deleted indices.
 - Open: exact record visibility, raw 4688 event times, runtime rule 100107, control acceptance criteria, correlation improvement/replay, response, metrics, and Alice's authorization intent. WinRM exceptions remain in place; closure of remote shells and later service state not independently verified.
+
+## Latest checkpoint — 2026-11-30 (AUTHORITATIVE RESUME POINT)
+
+- WIN-01 buffer increased from 5000 to 20000 with approval; 500 EPS unchanged, agent Active. Basic telemetry test 3/3 archive and alerts, three matching dashboard hits.
+- Administrator WinRM session 0x749f07: four rule 100107 level 12 alerts; Alice 0x74f29a: four 67027 alerts, zero 100107. Controlled positive and negative tests passed.
+- Historical queue saturation confirmed during November 27 processing window; causality not proven. November 30 12:02–13:02 IST queue search: three alerts (202,203,205) at 12:35–12:36, no 204 or later alerts during replay; exact restart timestamp unknown. Sustained reliability unverified.
+- Detailed evidence: [WinRM investigation](AD-LATERAL-MOVEMENT-WINRM-INVESTIGATION.md), commit 6dcd3accdfb6f6420ec0666f1c8308355d5101f6.
+- Next gate: review remaining response/cleanup scope, alert cardinality and cross-rule network correlation before deciding next scenario; no DET-022 or Stage D yet. No firewall or rule edits today.
