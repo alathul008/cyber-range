@@ -122,7 +122,7 @@ At the beginning of the new chat:
 4. Do not commit credentials, passwords, tokens, private keys, or personal data.
 5. Keep documentation truthful and reproducible. If exact historical evidence is unavailable, say so rather than inventing it.
 
-## State at chat handoff — 2026-11-27 (overrides older instructions above)
+## Historical handoff — 2026-11-27 (superseded by latest checkpoint below)
 - Stage C — Detection Depth; DET-001–021 completed; no DET-022 assigned.
 - User paused after fresh WinRM sessions and raw Windows evidence. Do not revisit October logs: September/October local event files and 14 alert indices were purged at user request; November retained. Snapshot and physical disk reclamation unverified. Windows Security logs preserved.
 - KALI-01 replaced ARCH-01 on unchanged VMnet4 / 10.10.30.100. Legacy firewall exception name TEMP-LAB-ARCH01-to-WIN01-WinRM is not evidence of a separate active Arch VM.
@@ -134,3 +134,9 @@ agent.name:"WIN-01" AND data.win.system.eventRecordID:("56253" OR "56254" OR "56
 ```
 - Read latest PROJECT-STATE and WinRM investigation checkpoint for full evidence. Do not repeat completed screenshots or tests. Check exact records first, then manager archives, raw 4688 timestamps and runtime rule if needed.
 - Open: rule 100107 correlation cause, control acceptance criteria, alert cardinality, cross-rule correlation, replay, response and metrics; Alice's authorization intent. No change without approval.
+
+## 2026-11-30 — Queue investigation and authoritative resume gate
+
+See [Wazuh queue saturation RCA](WAZUH-AGENT-QUEUE-SATURATION-RCA.md). Configuration written 12:40:28 IST; agent restarted 12:41:10. Historical Sysmon burst 7490 events/minute, peak 1114 EPS, dominant Image Sysmon64.exe (5347); XML match predominantly ID 12. Buffer drained from 402 to zero and stayed empty in observed samples; no later queue warnings through inspected 13:52 view. Immediate remediation validated under observed workload only. Exact trigger, specific historical loss and equivalent peak-load resilience remain unverified. Administrator positive and Alice negative controls passed for the November 30 sessions. Next single task: review WinRM response/cleanup scope and acceptance criteria; cross-rule correlation and alert cardinality remain open. No DET-022, Stage D, or rule/firewall change without approval.
+
+Do not repeat the November 27 record search, November 30 replay or queue troubleshooting unless new evidence requires it. Read live project state, roadmap, WinRM investigation and RCA first.
