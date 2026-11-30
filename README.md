@@ -4,7 +4,7 @@
 
 A practical, isolated cybersecurity range built with VMware Workstation Pro on Windows 11. The project is designed around measurable security workflows rather than a collection of disconnected tools.
 
-> **Current status:** DET-001 → DET-021 completed. DET-021 is the latest completed detection-engineering objective; Stage C (Detection Depth) remains active: the November 27 WinRM investigation and rule 100107 correlation gap are unresolved. No DET-022 has been assigned.
+> **Current status:** DET-001 → DET-021 completed. DET-021 is the latest completed detection-engineering objective; Stage C (Detection Depth) remains active: November 30 WinRM positive/negative replay passed; queue remediation validated under observed workload. Historical missing-event causality and scenario response/cross-rule correlation remain open. No DET-022 has been assigned.
 
 ---
 
@@ -315,7 +315,8 @@ This repository follows several evidence standards:
 | DET-019 | Validated; alert-cardinality tuning open |
 | DET-020 | Positive and negative validation completed |
 | DET-021 | Telemetry boundary documented; three-stage correlation unvalidated |
-| Stage C WinRM investigation | Paused at November 27 checkpoint; correlation gap unresolved |
+| Stage C WinRM investigation | November 30 controlled replay passed; response and cross-rule correlation open |
+| Wazuh ingestion health | [Queue saturation RCA](docs/WAZUH-AGENT-QUEUE-SATURATION-RCA.md); remediation validated under observed workload |
 | DET-022 | Not assigned |
 | Target architecture | Documented |
 | Architecture ADR layer | Established |
