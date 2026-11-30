@@ -313,14 +313,9 @@ Current implemented core:
 
 Current completed detections:
 
-- DET-001 → DET-018
+- DET-001 → DET-021
 
-Current detection:
-
-- DET-019 — Privileged Logon → Process Creation Correlation
-- Status: NOT STARTED
-
-The target architecture does not require any infrastructure change before DET-019.
+Stage C — Detection Depth remains active. November 30 controlled WinRM positive/negative replay passed; Wazuh queue remediation validated under observed workload. Review response/cleanup scope, alert cardinality and cross-rule correlation before progression. No DET-022 assigned; Stage D not started.
 
 
 **2026-11-21 workstation migration:** KALI-01 replaced ARCH-01 on VMnet4 at the same 10.10.30.100 address. The approved segmentation and pfSense architecture remain unchanged. Historical test evidence retains ARCH-01 where applicable. Evil-WinRM v4.1 verified on 2026-11-27; WinRM connectivity to WIN-01 validated without firewall changes.
