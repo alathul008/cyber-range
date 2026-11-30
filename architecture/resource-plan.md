@@ -48,12 +48,12 @@ The recorded free-storage value is historical project state and should not be tr
 | Asset | vCPU | RAM | Disk | Primary role |
 |---|---:|---:|---:|---|
 | FW-01 | 2 | 2 GB | 16 GB | Routing / firewall |
-| ARCH-01 | Established VM | Established VM | Existing VM | Attack/operator |
+| KALI-01 | Not verified | 4 GB | 200 GB allocated | Attack/operator |
 | DC-01 | 2 | 3 GB | 40 GB | AD / DNS / GC |
 | WIN-01 | Existing VM | Existing VM | Existing VM | Enterprise endpoint |
 | WAZUH-01 | 4 | 6 GB | 50 GB | SOC / Wazuh |
 
-Only resource values explicitly established in project state are recorded. ARCH-01 and WIN-01 are not assigned invented CPU/RAM/disk figures here.
+Only resource values explicitly established in project state are recorded. KALI-01 RAM and allocated disk reflect the November 21 migration; vCPU and WIN-01 allocations are not independently verified here. ARCH-01 is retired.
 
 ## 4. Known Memory Baseline
 
@@ -65,9 +65,9 @@ The explicitly recorded allocations for:
 
 total approximately:
 
-**11 GB RAM**
+**11 GB RAM** (FW-01, DC-01 and WAZUH-01 only; 15 GB including KALI-01)
 
-before accounting for ARCH-01, WIN-01, VMware overhead, Windows host requirements, and other host processes.
+before accounting for KALI-01, WIN-01, VMware overhead, Windows host requirements, and other host processes.
 
 Therefore the current 16-GB system cannot safely treat the entire 32-GB-class architecture as simultaneously active.
 
@@ -95,7 +95,7 @@ Power on only the enterprise or attack systems actually required by the scenario
 
 - DC-01
 - WIN-01
-- ARCH-01
+- KALI-01
 
 ### Priority 4 — Optional / future systems
 
@@ -112,14 +112,14 @@ Minimum established set:
 - DC-01 when generating/monitoring DC telemetry
 - WIN-01 when generating/monitoring endpoint telemetry
 
-ARCH-01 is normally unnecessary.
+KALI-01 is normally unnecessary.
 
 ### Red Team
 
 Minimum established set:
 
 - FW-01
-- ARCH-01
+- KALI-01
 - Required target: DC-01 or WIN-01
 - WAZUH-01 when live telemetry/detection observation is required
 
@@ -146,7 +146,7 @@ Minimum established set:
 Expected set:
 
 - FW-01
-- ARCH-01
+- KALI-01
 - DC-01
 - WIN-01 when required
 - WAZUH-01
@@ -257,7 +257,7 @@ The target model is:
  FW-01                       Additional targets
  DC-01                       Network sensors
  WIN-01                      DFIR
- ARCH-01                     Web security
+ KALI-01                     Web security
  WAZUH-01                    Automation / AI
     |
   32-GB-class host
@@ -321,7 +321,7 @@ The project should follow these rules:
 
 **Current profiles:** SOC, Red Team, Network Security, DFIR, Purple Team
 
-**Current core assets:** FW-01, ARCH-01, DC-01, WIN-01, WAZUH-01
+**Current core assets:** FW-01, KALI-01, DC-01, WIN-01, WAZUH-01
 
 **Architecture impact:** No infrastructure change required.
 
