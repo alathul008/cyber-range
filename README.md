@@ -4,7 +4,7 @@
 
 A practical, isolated cybersecurity range built with VMware Workstation Pro on Windows 11. The project is designed around measurable security workflows rather than a collection of disconnected tools.
 
-> **Current status:** DET-001 → DET-021 completed. DET-021 is the latest completed detection-engineering objective; Stage C (Detection Depth) remains active: November 30 WinRM positive/negative replay passed; queue remediation validated under observed workload. Historical missing-event causality and scenario response/cross-rule correlation remain open. No DET-022 has been assigned.
+> **Current status:** DET-001 → DET-021 completed. DET-021 is the latest completed detection-engineering objective; Stage C (Detection Depth) remains active: November 30 WinRM positive/negative replay passed; queue remediation validated under observed workload. Service-level containment and authenticated recovery validated; historical missing-event causality and cross-rule correlation remain open. No DET-022 has been assigned.
 
 ---
 
@@ -140,7 +140,7 @@ DET-019 validated Windows Security 4672 → 4688 correlation by subjectLogonId u
 
 ### Current investigation
 
-Stage C — Detection Depth remains active. November 30 controlled WinRM positive/negative replay passed; Wazuh queue remediation validated under observed workload. Review response/cleanup scope, alert cardinality and cross-rule correlation before progression. No DET-022 assigned; Stage D not started. See [project state](docs/PROJECT-STATE.md) and [investigation evidence](docs/AD-LATERAL-MOVEMENT-WINRM-INVESTIGATION.md). No DET-022 is assigned; Stage D network visibility has not started.
+Stage C — Detection Depth remains active. November 30 controlled WinRM positive/negative replay passed; Wazuh queue remediation validated under observed workload. Service-level WinRM containment and authenticated recovery validated on November 30; post-recovery detection observed. Next gate: assess cross-rule correlation feasibility and alert cardinality using existing evidence; no new rule or replay without scope approval. Temporary firewall exception cleanup remains pending; no DET-022 or Stage D. No DET-022 assigned; Stage D not started. See [project state](docs/PROJECT-STATE.md) and [investigation evidence](docs/AD-LATERAL-MOVEMENT-WINRM-INVESTIGATION.md). No DET-022 is assigned; Stage D network visibility has not started.
 
 ---
 
@@ -321,7 +321,7 @@ This repository follows several evidence standards:
 | DET-019 | Validated; alert-cardinality tuning open |
 | DET-020 | Positive and negative validation completed |
 | DET-021 | Telemetry boundary documented; three-stage correlation unvalidated |
-| Stage C WinRM investigation | November 30 controlled replay passed; response and cross-rule correlation open |
+| Stage C WinRM investigation | November 30 replay, containment and recovery passed; cross-rule correlation open |
 | Wazuh ingestion health | [Queue saturation RCA](docs/WAZUH-AGENT-QUEUE-SATURATION-RCA.md); remediation validated under observed workload |
 | DET-022 | Not assigned |
 | Target architecture | Documented |
